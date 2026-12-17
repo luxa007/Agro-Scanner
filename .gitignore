@@ -1,0 +1,13 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.env
+.vscode/
+data/test/
+data/train/
+tf
+json
+logs/tensorboard/
+models/checkpoints/
+.DS_Store
