@@ -8,3 +8,4 @@ scikit-learn==1.10.0
 seaborn==0.13.2
 tensorflow==2.22.0
 uvicorn==0.58.0
+tf_keras
