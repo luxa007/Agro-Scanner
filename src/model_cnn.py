@@ -38,7 +38,7 @@ def build_mobilenet_model(num_classes: int = 3, input_size: int = 224) -> tf.ker
     # Compile
     model.compile(
         optimizer=tf.keras.optimizers.Adam(learning_rate=0.0005),
-        loss="categorical_crossentropy",
+        loss="sparse_categorical_crossentropy",
         metrics=["accuracy"]
     )
 

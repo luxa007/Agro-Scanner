@@ -1,24 +1,36 @@
-from fastapi import APIRouter, UploadFile
-import shutil
-import uuid
-from src.predict import predict_image
 import json
+import os
+import shutil
+import tempfile
+from pathlib import Path
+
+from fastapi import APIRouter, File, HTTPException, UploadFile
+
+from src.predict import predict_image
 
 router = APIRouter()
 
 with open("api/recommendations.json") as f:
     recommendations = json.load(f)
 
+
 @router.post("/predict")
-async def predict(file: UploadFile):
-    temp_name = f"temp_{uuid.uuid4()}.jpg"
-    with open(temp_name, "wb") as buffer:
-        shutil.copyfileobj(file.file, buffer)
+async def predict(file: UploadFile = File(...)):
+    suffix = Path(file.filename or "").suffix or ".jpg"
+    with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tmp:
+        shutil.copyfileobj(file.file, tmp)
+        tmp_path = tmp.name
+    try:
+        result = predict_image(tmp_path)
+    finally:
+        os.remove(tmp_path)
 
-    disease = predict_image(temp_name)
-    advice = recommendations.get(disease, "No advice available")
+    if "error" in result:
+        raise HTTPException(status_code=400, detail=result["error"])
 
+    disease = result["class"]
     return {
         "disease": disease,
-        "recommendation": advice
+        "confidence": result["confidence"],
+        "recommendation": recommendations.get(disease, "No advice available"),
     }

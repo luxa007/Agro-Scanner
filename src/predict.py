@@ -36,7 +36,7 @@ def predict_image(img_path: str) -> dict:
     # Load and preprocess image
     img = tf.keras.preprocessing.image.load_img(img_path, target_size=(224, 224))
     img_array = tf.keras.preprocessing.image.img_to_array(img)
-    img_array = np.expand_dims(img_array, axis=0) / 255.0
+    img_array = np.expand_dims(img_array, axis=0)
 
     # Make prediction
     predictions = model.predict(img_array)
@@ -47,6 +47,6 @@ def predict_image(img_path: str) -> dict:
 
 # Example usage
 if __name__ == "__main__":
-    sample_image = "data/train/Tomato___Healthy/your_image.png"
+    sample_image = "data/train/Tomato___healthy/your_image.png"
     result = predict_image(sample_image)
     print(result)
