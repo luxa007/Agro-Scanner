@@ -1,5 +1,12 @@
 {
-  "Tomato___Late_blight": "Apply copper-based fungicides. Remove infected leaves.",
-  "Tomato___Early_blight": "Use neem oil spray. Improve air circulation.",
-  "Tomato___Healthy": "Plant is healthy. Maintain regular watering."
+  "Tomato___Bacterial_spot": "Remove infected leaves. Avoid overhead watering. Apply a copper-based bactericide.",
+  "Tomato___Early_blight": "Remove infected lower leaves. Improve air circulation. Apply neem oil or a copper-based fungicide.",
+  "Tomato___Late_blight": "Apply copper-based fungicides. Remove and destroy infected leaves.",
+  "Tomato___Leaf_Mold": "Reduce humidity and improve ventilation. Remove infected leaves. Water at the base of the plant.",
+  "Tomato___Septoria_leaf_spot": "Remove infected leaves. Avoid wetting foliage. Apply a copper-based fungicide.",
+  "Tomato___Spider_mites Two-spotted_spider_mite": "Spray leaves with water, including undersides. Apply insecticidal soap or neem oil.",
+  "Tomato___Target_Spot": "Remove infected leaves. Improve air circulation. Apply a suitable fungicide.",
+  "Tomato___Tomato_Yellow_Leaf_Curl_Virus": "Remove and destroy infected plants. Control whiteflies. Use resistant varieties next season.",
+  "Tomato___Tomato_mosaic_virus": "Remove and destroy infected plants. Disinfect tools and wash hands after handling. Use resistant varieties.",
+  "Tomato___healthy": "Plant is healthy. Maintain regular watering."
 }
