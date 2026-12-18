@@ -17,7 +17,7 @@ Bacterial spot, Early blight, Late blight, Leaf mold, Septoria leaf spot, Spider
 
 ## Dataset
 
-Images come from Kaggle: [ADD DATASET NAME AND LINK HERE].
+Images come from Kaggle: a Kaggle tomato leaf disease dataset (exact name to be added).
 Split into train and test folders with `split_data.py`, in the layout `data/train/<class>/` and `data/test/<class>/`.
 
 ## Project structure
